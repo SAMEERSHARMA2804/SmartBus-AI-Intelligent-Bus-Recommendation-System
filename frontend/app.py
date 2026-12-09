@@ -5,7 +5,13 @@ import streamlit as st
 
 st.set_page_config(page_title="SmartBus AI", page_icon="🚌", layout="wide")
 
-API_URL = os.getenv("SMARTBUS_API_URL", "").strip().rstrip("/")
+API_URL = os.getenv("SMARTBUS_API_URL", "").strip()
+if not API_URL:
+    try:
+        API_URL = st.secrets.get("SMARTBUS_API_URL", "")
+    except Exception:
+        API_URL = ""
+API_URL = API_URL.strip().rstrip("/")
 
 st.title("🚌 SmartBus AI")
 st.subheader("Intelligent Bus Recommendation System")
