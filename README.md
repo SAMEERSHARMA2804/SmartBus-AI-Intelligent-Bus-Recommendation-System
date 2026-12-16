@@ -92,3 +92,9 @@ SMARTBUS_API_URL = "https://your-service-name.onrender.com"
 ## Technology
 
 Python · FastAPI · Streamlit · pandas · scikit-learn
+
+## Quality checks
+
+[![Backend CI](https://github.com/SAMEERSHARMA2804/SmartBus-AI-Intelligent-Bus-Recommendation-System/actions/workflows/ci.yml/badge.svg)](https://github.com/SAMEERSHARMA2804/SmartBus-AI-Intelligent-Bus-Recommendation-System/actions/workflows/ci.yml)
+
+From the repository root, run `pip install -r backend/requirements.txt httpx pytest` and then `PYTHONPATH=backend pytest -q tests`. The API tests cover the health endpoint, sample route listing, and unknown-route handling.
